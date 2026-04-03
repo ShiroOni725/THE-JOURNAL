@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lovely Journal ✨</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+
+    <!-- LOADING SCREEN -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-inner">
+            <div class="loading-logo">
+                <div class="logo-pulse"></div>
+                <span class="logo-heart">♥</span>
+            </div>
+            <p class="loading-label">Lovely Journal</p>
+            <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+        </div>
+    </div>
+
+    <!-- AUTH PAGE -->
+    <div id="auth-page" class="auth-page hidden">
+
+        <!-- LEFT PANEL -->
+        <div class="auth-left">
+            <div class="auth-left-content">
+                <div class="auth-brand">
+                    <span class="brand-heart">♥</span>
+                    <span class="brand-name">Lovely Journal</span>
+                </div>
+                <h2 class="auth-tagline">Your sanctuary for thoughts, dreams &amp; memories</h2>
+                <p class="auth-sub">Write freely. Dream boldly. Play joyfully. Live beautifully.</p>
+                <div class="auth-features">
+                    <div class="feature-pill">📝 Daily Journal</div>
+                    <div class="feature-pill">⭐ Wishlist</div>
+                    <div class="feature-pill">💬 Quotes</div>
+                    <div class="feature-pill">🎵 Music</div>
+                    <div class="feature-pill">🎮 Arcade</div>
+                    <div class="feature-pill">🛒 Shop</div>
+                </div>
+                <div class="auth-orbs">
+                    <div class="orb orb-1"></div>
+                    <div class="orb orb-2"></div>
+                    <div class="orb orb-3"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT PANEL -->
+        <div class="auth-right">
+            <div class="auth-card">
+
+                <!-- LOGIN FORM -->
+                <div id="login-form" class="auth-form">
+                    <div class="form-header">
+                        <h1>Welcome back</h1>
+                        <p>Sign in to continue your journey</p>
+                    </div>
+                    <form id="loginForm">
+                        <div class="input-group">
+                            <label>Email address</label>
+                            <input type="email" id="login-email" placeholder="you@example.com" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Password</label>
+                            <div class="password-input-wrapper">
+                                <input type="password" id="login-password" placeholder="••••••••" required>
+                                <button type="button" class="toggle-password" onclick="togglePassword('login-password', this)">👁</button>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary">Sign in</button>
+                        <p class="switch-form">New here? <span id="show-signup">Create an account</span></p>
+                    </form>
+                </div>
+
+                <!-- SIGNUP FORM -->
+                <div id="signup-form" class="auth-form hidden">
+                    <div class="form-header">
+                        <h1>Join us</h1>
+                        <p>Create your personal space today</p>
+                    </div>
+                    <form id="signupForm">
+                        <div class="input-group">
+                            <label>Full name</label>
+                            <input type="text" id="signup-name" placeholder="Your name" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Email address</label>
+                            <input type="email" id="signup-email" placeholder="you@example.com" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Password</label>
+                            <div class="password-input-wrapper">
+                                <input type="password" id="signup-password" placeholder="••••••••" required>
+                                <button type="button" class="toggle-password" onclick="togglePassword('signup-password', this)">👁</button>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary">Create account</button>
+                        <p class="switch-form">Already have an account? <span id="show-login">Sign in</span></p>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="points.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>

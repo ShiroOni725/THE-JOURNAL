@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wishlist — Lovely Journal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="wishlist.css">
+</head>
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <span class="sb-heart">♥</span>
+            <span class="sb-title">Lovely Journal</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="home.html" class="sb-link">
+                <span class="sb-icon">🏠</span><span class="sb-label">Home</span>
+            </a>
+            <a href="journal.html" class="sb-link">
+                <span class="sb-icon">📝</span><span class="sb-label">Journal</span>
+            </a>
+            <a href="wishlist.html" class="sb-link active">
+                <span class="sb-icon">⭐</span><span class="sb-label">Wishlist</span>
+            </a>
+            <a href="quotes.html" class="sb-link">
+                <span class="sb-icon">💬</span><span class="sb-label">Quotes</span>
+            </a>
+            <a href="music.html" class="sb-link">
+                <span class="sb-icon">🎵</span><span class="sb-label">Music</span>
+            </a>
+            <div class="sb-divider"></div>
+            <a href="arcade.html" class="sb-link">
+                <span class="sb-icon">🎮</span><span class="sb-label">Arcade</span>
+            </a>
+            <a href="shop.html" class="sb-link">
+                <span class="sb-icon">🛒</span><span class="sb-label">Shop</span>
+            </a>
+        </nav>
+        <div class="sidebar-points">
+            <span class="sb-pts-icon">✨</span>
+            <span class="sb-pts-label"><span class="sb-pts-val" id="sidebar-points">0</span> pts</span>
+        </div>
+        <div class="sidebar-footer">
+            <a href="/download" class="sb-logout" download="lovely-journal.zip">
+                <span class="sb-icon">⬇️</span><span class="sb-label">Download app</span>
+            </a>
+            <a href="#" id="logout-btn" class="sb-logout">
+                <span class="sb-icon">👋</span><span class="sb-label">Sign out</span>
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">My Wishlist</h1>
+                    <p class="page-sub">Dreams worth chasing · <strong>+20 pts</strong> when you complete a wish</p>
+                </div>
+                <button class="btn-primary" id="new-wish-btn">+ Add Wish</button>
+            </div>
+
+            <div class="wishlist-progress-card">
+                <div class="wp-labels">
+                    <span class="wp-title">Progress</span>
+                    <span class="wp-fraction"><span id="completed-count">0</span> / <span id="total-count">0</span> completed</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="wishlist-progress"></div>
+                </div>
+            </div>
+
+            <!-- Category filter -->
+            <div class="wish-filter-row">
+                <button class="filter-btn active" data-cat="all">All</button>
+                <button class="filter-btn" data-cat="travel">✈️ Travel</button>
+                <button class="filter-btn" data-cat="shopping">🛍️ Shopping</button>
+                <button class="filter-btn" data-cat="goals">🎯 Goals</button>
+                <button class="filter-btn" data-cat="food">🍕 Food</button>
+                <button class="filter-btn" data-cat="health">💪 Health</button>
+                <button class="filter-btn" data-cat="learning">📚 Learning</button>
+                <button class="filter-btn" data-cat="other">💫 Other</button>
+            </div>
+
+            <div id="wishlist-container" class="wishlist-container">
+                <p class="empty-state">Add your first wish! ⭐</p>
+            </div>
+        </div>
+    </main>
+
+</div>
+
+<!-- MODAL -->
+<div id="wish-modal" class="modal hidden">
+    <div class="modal-content">
+        <button class="close" id="close-modal">✕</button>
+        <h2 class="modal-title">New Wish ⭐</h2>
+        <form id="wish-form">
+            <div class="input-group">
+                <label>Category</label>
+                <select id="wish-category">
+                    <option value="travel">✈️ Travel</option>
+                    <option value="shopping">🛍️ Shopping</option>
+                    <option value="goals">🎯 Goals</option>
+                    <option value="food">🍕 Food</option>
+                    <option value="health">💪 Health</option>
+                    <option value="learning">📚 Learning</option>
+                    <option value="other">💫 Other</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Priority</label>
+                <select id="wish-priority">
+                    <option value="low">🟢 Low</option>
+                    <option value="medium" selected>🟡 Medium</option>
+                    <option value="high">🔴 High</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>What do you wish for?</label>
+                <input type="text" id="wish-title" placeholder="Your wish..." required>
+            </div>
+            <div class="input-group">
+                <label>Details</label>
+                <textarea id="wish-details" rows="4" placeholder="Add some details..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary full-width">Add Wish ⭐</button>
+        </form>
+    </div>
+</div>
+
+<script src="points.js"></script>
+<script src="wishlist.js"></script>
+</body>
+</html>

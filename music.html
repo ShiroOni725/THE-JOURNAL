@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music — Lovely Journal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="music.css">
+</head>
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <span class="sb-heart">♥</span>
+            <span class="sb-title">Lovely Journal</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="home.html" class="sb-link">
+                <span class="sb-icon">🏠</span><span class="sb-label">Home</span>
+            </a>
+            <a href="journal.html" class="sb-link">
+                <span class="sb-icon">📝</span><span class="sb-label">Journal</span>
+            </a>
+            <a href="wishlist.html" class="sb-link">
+                <span class="sb-icon">⭐</span><span class="sb-label">Wishlist</span>
+            </a>
+            <a href="quotes.html" class="sb-link">
+                <span class="sb-icon">💬</span><span class="sb-label">Quotes</span>
+            </a>
+            <a href="music.html" class="sb-link active">
+                <span class="sb-icon">🎵</span><span class="sb-label">Music</span>
+            </a>
+            <div class="sb-divider"></div>
+            <a href="arcade.html" class="sb-link">
+                <span class="sb-icon">🎮</span><span class="sb-label">Arcade</span>
+            </a>
+            <a href="shop.html" class="sb-link">
+                <span class="sb-icon">🛒</span><span class="sb-label">Shop</span>
+            </a>
+        </nav>
+        <div class="sidebar-points">
+            <span class="sb-pts-icon">✨</span>
+            <span class="sb-pts-label"><span class="sb-pts-val" id="sidebar-points">0</span> pts</span>
+        </div>
+        <div class="sidebar-footer">
+            <a href="/download" class="sb-logout" download="lovely-journal.zip">
+                <span class="sb-icon">⬇️</span><span class="sb-label">Download app</span>
+            </a>
+            <a href="#" id="logout-btn" class="sb-logout">
+                <span class="sb-icon">👋</span><span class="sb-label">Sign out</span>
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Music Player</h1>
+                    <p class="page-sub">Set the mood with your playlist</p>
+                </div>
+            </div>
+
+            <div class="music-layout">
+                <div class="player-col">
+                    <div class="now-playing-card">
+                        <div class="album-art">
+                            <div class="vinyl-disc" id="vinyl-disc">
+                                <div class="vinyl-center"></div>
+                            </div>
+                        </div>
+                        <h3 id="track-title">No track playing</h3>
+                        <p id="track-artist">Select a song from the playlist</p>
+
+                        <div class="audio-visualizer" id="visualizer">
+                            <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                            <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                            <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                        </div>
+
+                        <div class="player-controls">
+                            <div class="progress-container">
+                                <span class="time" id="current-time">0:00</span>
+                                <input type="range" class="progress-bar" id="progress-bar" value="0" min="0" max="100">
+                                <span class="time" id="duration">0:00</span>
+                            </div>
+                            <div class="control-buttons">
+                                <button id="shuffle-btn" class="control-btn" title="Shuffle">🔀</button>
+                                <button id="prev-btn" class="control-btn">⏮</button>
+                                <button id="play-btn" class="control-btn play-btn">▶</button>
+                                <button id="next-btn" class="control-btn">⏭</button>
+                                <button id="repeat-btn" class="control-btn" title="Repeat">🔁</button>
+                            </div>
+                            <div class="volume-control">
+                                <span id="vol-icon">🔊</span>
+                                <input type="range" id="volume-slider" min="0" max="100" value="70">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="playlist-col">
+                    <div class="playlist-card">
+                        <div class="playlist-head">
+                            <h3 class="playlist-title">Playlist <span id="track-count" style="font-size:14px;color:var(--n-400);font-family:var(--font)"></span></h3>
+                            <button class="btn-secondary" id="add-music-btn">+ Add Music</button>
+                        </div>
+                        <div id="playlist" class="playlist">
+                            <p class="empty-state">No songs yet. Add your favorites! 🎵</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+</div>
+
+<div id="music-modal" class="modal hidden">
+    <div class="modal-content">
+        <button class="close" id="close-modal">✕</button>
+        <h2 class="modal-title">Add Music 🎵</h2>
+        <div class="upload-area" id="upload-area">
+            <p>📁 Drop files here or click to browse</p>
+            <small>Supported: MP3, WAV, OGG</small>
+            <input type="file" id="file-input" accept="audio/*" multiple hidden>
+        </div>
+        <div id="upload-list" class="upload-list"></div>
+    </div>
+</div>
+
+<audio id="audio-player"></audio>
+<script src="points.js"></script>
+<script src="music.js"></script>
+</body>
+</html>

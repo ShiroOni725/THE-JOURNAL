@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop — Lovely Journal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="shop.css">
+</head>
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <span class="sb-heart">♥</span>
+            <span class="sb-title">Lovely Journal</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="home.html" class="sb-link">
+                <span class="sb-icon">🏠</span><span class="sb-label">Home</span>
+            </a>
+            <a href="journal.html" class="sb-link">
+                <span class="sb-icon">📝</span><span class="sb-label">Journal</span>
+            </a>
+            <a href="wishlist.html" class="sb-link">
+                <span class="sb-icon">⭐</span><span class="sb-label">Wishlist</span>
+            </a>
+            <a href="quotes.html" class="sb-link">
+                <span class="sb-icon">💬</span><span class="sb-label">Quotes</span>
+            </a>
+            <a href="music.html" class="sb-link">
+                <span class="sb-icon">🎵</span><span class="sb-label">Music</span>
+            </a>
+            <div class="sb-divider"></div>
+            <a href="arcade.html" class="sb-link">
+                <span class="sb-icon">🎮</span><span class="sb-label">Arcade</span>
+            </a>
+            <a href="shop.html" class="sb-link active">
+                <span class="sb-icon">🛒</span><span class="sb-label">Shop</span>
+            </a>
+        </nav>
+        <div class="sidebar-points">
+            <span class="sb-pts-icon">✨</span>
+            <span class="sb-pts-label"><span class="sb-pts-val" id="sidebar-points">0</span> pts</span>
+        </div>
+        <div class="sidebar-footer">
+            <a href="/download" class="sb-logout" download="lovely-journal.zip">
+                <span class="sb-icon">⬇️</span><span class="sb-label">Download app</span>
+            </a>
+            <a href="#" id="logout-btn" class="sb-logout">
+                <span class="sb-icon">👋</span><span class="sb-label">Sign out</span>
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Shop 🛒</h1>
+                    <p class="page-sub">Spend your hard-earned points on themes, buffs and more</p>
+                </div>
+                <div class="shop-balance-display">
+                    <span class="sb-icon">✨</span>
+                    <div>
+                        <div class="sbd-label">Your Balance</div>
+                        <div class="sbd-pts"><span id="shop-points">0</span> pts</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How to earn -->
+            <div class="earn-banner">
+                <div class="earn-title">💰 How to Earn Points</div>
+                <div class="earn-items">
+                    <div class="earn-item"><span>📝</span><span>Journal entry</span><strong>+10</strong></div>
+                    <div class="earn-item"><span>✅</span><span>Complete wish</span><strong>+20</strong></div>
+                    <div class="earn-item"><span>💬</span><span>Save a quote</span><strong>+5</strong></div>
+                    <div class="earn-item"><span>🎮</span><span>Play Arcade</span><strong>varies</strong></div>
+                    <div class="earn-item"><span>🌅</span><span>Daily login</span><strong>+15</strong></div>
+                </div>
+            </div>
+
+            <!-- Shop grid -->
+            <div class="shop-grid" id="shop-grid"></div>
+
+            <!-- Owned items -->
+            <div class="owned-section">
+                <h2 class="section-title" style="margin-bottom:16px">🎒 Your Items</h2>
+                <div id="owned-items" class="owned-list">
+                    <p class="empty-state">No items yet. Start shopping! 🛒</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+</div>
+
+<script src="points.js"></script>
+<script src="shop.js"></script>
+</body>
+</html>

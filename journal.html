@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Journal — Lovely Journal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="journal.css">
+</head>
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <span class="sb-heart">♥</span>
+            <span class="sb-title">Lovely Journal</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="home.html" class="sb-link">
+                <span class="sb-icon">🏠</span><span class="sb-label">Home</span>
+            </a>
+            <a href="journal.html" class="sb-link active">
+                <span class="sb-icon">📝</span><span class="sb-label">Journal</span>
+            </a>
+            <a href="wishlist.html" class="sb-link">
+                <span class="sb-icon">⭐</span><span class="sb-label">Wishlist</span>
+            </a>
+            <a href="quotes.html" class="sb-link">
+                <span class="sb-icon">💬</span><span class="sb-label">Quotes</span>
+            </a>
+            <a href="music.html" class="sb-link">
+                <span class="sb-icon">🎵</span><span class="sb-label">Music</span>
+            </a>
+            <div class="sb-divider"></div>
+            <a href="arcade.html" class="sb-link">
+                <span class="sb-icon">🎮</span><span class="sb-label">Arcade</span>
+            </a>
+            <a href="shop.html" class="sb-link">
+                <span class="sb-icon">🛒</span><span class="sb-label">Shop</span>
+            </a>
+        </nav>
+        <div class="sidebar-points">
+            <span class="sb-pts-icon">✨</span>
+            <span class="sb-pts-label"><span class="sb-pts-val" id="sidebar-points">0</span> pts</span>
+        </div>
+        <div class="sidebar-footer">
+            <a href="/download" class="sb-logout" download="lovely-journal.zip">
+                <span class="sb-icon">⬇️</span><span class="sb-label">Download app</span>
+            </a>
+            <a href="#" id="logout-btn" class="sb-logout">
+                <span class="sb-icon">👋</span><span class="sb-label">Sign out</span>
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">My Journal</h1>
+                    <p class="page-sub">Capture your thoughts, one entry at a time · <strong>+10 pts</strong> per entry</p>
+                </div>
+                <button class="btn-primary" id="new-journal-btn">+ New Entry</button>
+            </div>
+
+            <!-- Search + Filter bar -->
+            <div class="journal-toolbar">
+                <input type="text" id="journal-search" placeholder="🔍  Search entries..." class="journal-search-input">
+                <div class="mood-filter">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="happy">😊</button>
+                    <button class="filter-btn" data-filter="love">😍</button>
+                    <button class="filter-btn" data-filter="excited">🤩</button>
+                    <button class="filter-btn" data-filter="sad">😢</button>
+                    <button class="filter-btn" data-filter="neutral">😐</button>
+                    <button class="filter-btn" data-filter="grateful">🙏</button>
+                    <button class="filter-btn" data-filter="anxious">😰</button>
+                    <button class="filter-btn" data-filter="creative">🎨</button>
+                </div>
+            </div>
+
+            <div id="journal-list" class="journal-list">
+                <p class="empty-state">Start your journaling journey! 💖</p>
+            </div>
+        </div>
+    </main>
+
+</div>
+
+<!-- MODAL -->
+<div id="journal-modal" class="modal hidden">
+    <div class="modal-content">
+        <button class="close" id="close-modal">✕</button>
+        <h2 class="modal-title" id="modal-title-label">New Entry</h2>
+        <form id="journal-form">
+            <div class="input-group">
+                <label>How are you feeling?</label>
+                <div class="mood-selector">
+                    <button type="button" class="mood-btn" data-mood="happy">😊 Happy</button>
+                    <button type="button" class="mood-btn" data-mood="love">😍 Love</button>
+                    <button type="button" class="mood-btn" data-mood="excited">🤩 Excited</button>
+                    <button type="button" class="mood-btn" data-mood="sad">😢 Sad</button>
+                    <button type="button" class="mood-btn" data-mood="neutral">😐 Neutral</button>
+                    <button type="button" class="mood-btn" data-mood="grateful">🙏 Grateful</button>
+                    <button type="button" class="mood-btn" data-mood="anxious">😰 Anxious</button>
+                    <button type="button" class="mood-btn" data-mood="creative">🎨 Creative</button>
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Title</label>
+                <input type="text" id="journal-title" placeholder="Give your entry a title..." required>
+            </div>
+            <div class="input-group">
+                <label>Your thoughts</label>
+                <textarea id="journal-content" rows="9" placeholder="Write your heart out..." required></textarea>
+                <div class="word-count-bar">
+                    <span id="word-count">0 words</span>
+                    <span class="wc-hint">Write more for a better day 💕</span>
+                </div>
+            </div>
+            <button type="submit" class="btn-primary full-width">Save Entry ✨</button>
+        </form>
+    </div>
+</div>
+
+<!-- VIEW MODAL -->
+<div id="view-modal" class="modal hidden">
+    <div class="modal-content modal-wide">
+        <button class="close" id="close-view-modal">✕</button>
+        <div id="view-journal-content"></div>
+    </div>
+</div>
+
+<script src="points.js"></script>
+<script src="journal.js"></script>
+</body>
+</html>

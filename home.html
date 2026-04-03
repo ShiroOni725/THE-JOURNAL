@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home — Lovely Journal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <span class="sb-heart">♥</span>
+            <span class="sb-title">Lovely Journal</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="home.html" class="sb-link active">
+                <span class="sb-icon">🏠</span><span class="sb-label">Home</span>
+            </a>
+            <a href="journal.html" class="sb-link">
+                <span class="sb-icon">📝</span><span class="sb-label">Journal</span>
+            </a>
+            <a href="wishlist.html" class="sb-link">
+                <span class="sb-icon">⭐</span><span class="sb-label">Wishlist</span>
+            </a>
+            <a href="quotes.html" class="sb-link">
+                <span class="sb-icon">💬</span><span class="sb-label">Quotes</span>
+            </a>
+            <a href="music.html" class="sb-link">
+                <span class="sb-icon">🎵</span><span class="sb-label">Music</span>
+            </a>
+            <div class="sb-divider"></div>
+            <a href="arcade.html" class="sb-link">
+                <span class="sb-icon">🎮</span><span class="sb-label">Arcade</span>
+                <span class="sb-badge">New</span>
+            </a>
+            <a href="shop.html" class="sb-link">
+                <span class="sb-icon">🛒</span><span class="sb-label">Shop</span>
+            </a>
+        </nav>
+        <div class="sidebar-points">
+            <span class="sb-pts-icon">✨</span>
+            <span class="sb-pts-label"><span class="sb-pts-val" id="sidebar-points">0</span> pts</span>
+        </div>
+        <div class="sidebar-footer">
+            <a href="/download" class="sb-logout" download="lovely-journal.zip">
+                <span class="sb-icon">⬇️</span><span class="sb-label">Download app</span>
+            </a>
+            <a href="#" id="logout-btn" class="sb-logout">
+                <span class="sb-icon">👋</span><span class="sb-label">Sign out</span>
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="container">
+
+            <!-- Daily Bonus Banner (shown conditionally) -->
+            <div id="daily-bonus-banner" class="daily-bonus-banner hidden">
+                <span class="bonus-text">🎉 Daily login bonus! You earned <strong>+15 pts</strong></span>
+                <button class="bonus-close" onclick="this.parentElement.classList.add('hidden')">✕</button>
+            </div>
+
+            <!-- HERO HEADER -->
+            <div class="home-hero">
+                <div class="hero-text">
+                    <p class="hero-date" id="current-date"></p>
+                    <h1 class="hero-title">Good to see you, <span id="user-name">there</span> 💕<span id="prestige-badge-slot"></span></h1>
+                    <p class="hero-sub">What's on your mind today?</p>
+                </div>
+                <a href="journal.html" class="hero-cta">Write now ✍️</a>
+            </div>
+
+            <!-- QUOTE CARD -->
+            <div class="quote-card">
+                <div class="qc-tag">Quote of the day</div>
+                <p class="quote-text" id="home-quote">"Loading quote..."</p>
+                <p class="quote-author" id="home-quote-author">— Author</p>
+            </div>
+
+            <!-- STATS -->
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-icon-wrap" style="--c:#f43f5e">📝</div>
+                    <div class="stat-body">
+                        <p class="stat-label">Journal Entries</p>
+                        <p class="stat-number" id="total-journals">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon-wrap" style="--c:#f97316">🔥</div>
+                    <div class="stat-body">
+                        <p class="stat-label">Day Streak</p>
+                        <p class="stat-number" id="journal-streak">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon-wrap" style="--c:#a855f7">⭐</div>
+                    <div class="stat-body">
+                        <p class="stat-label">Wishes</p>
+                        <p class="stat-number" id="total-wishes">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon-wrap" style="--c:#22c55e">✅</div>
+                    <div class="stat-body">
+                        <p class="stat-label">Completed</p>
+                        <p class="stat-number" id="completed-wishes">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon-wrap" style="--c:#f59e0b">✨</div>
+                    <div class="stat-body">
+                        <p class="stat-label">Total Points</p>
+                        <p class="stat-number" id="total-points">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon-wrap" style="--c:#38bdf8">🎮</div>
+                    <div class="stat-body">
+                        <p class="stat-label">Games Won</p>
+                        <p class="stat-number" id="games-won">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUICK ACCESS -->
+            <div class="quick-access-row">
+                <a href="arcade.html" class="quick-card quick-arcade">
+                    <div class="qc-icon">🎮</div>
+                    <div class="qc-text">
+                        <p class="qc-title">Play Arcade</p>
+                        <p class="qc-sub">Earn points playing games</p>
+                    </div>
+                    <span class="qc-arrow">→</span>
+                </a>
+                <a href="shop.html" class="quick-card quick-shop">
+                    <div class="qc-icon">🛒</div>
+                    <div class="qc-text">
+                        <p class="qc-title">Visit Shop</p>
+                        <p class="qc-sub">Spend points on cool stuff</p>
+                    </div>
+                    <span class="qc-arrow">→</span>
+                </a>
+            </div>
+
+            <!-- RECENT JOURNALS -->
+            <div class="recent-section">
+                <div class="section-header">
+                    <h2 class="section-title">Recent Entries</h2>
+                    <a href="journal.html" class="section-link">View all →</a>
+                </div>
+                <div id="recent-journals" class="recent-journals">
+                    <p class="empty-state">No journal entries yet. <a href="journal.html">Start writing!</a></p>
+                </div>
+            </div>
+
+            <!-- ACTIVE BUFFS -->
+            <div id="buffs-section" class="buffs-section hidden">
+                <div class="section-header">
+                    <h2 class="section-title">⚡ Active Buffs</h2>
+                </div>
+                <div id="buffs-list" class="buffs-list"></div>
+            </div>
+
+        </div>
+    </main>
+
+</div>
+<script src="points.js"></script>
+<script src="home.js"></script>
+</body>
+</html>

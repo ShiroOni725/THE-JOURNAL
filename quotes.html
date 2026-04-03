@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quotes — Lovely Journal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="quotes.css">
+</head>
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <span class="sb-heart">♥</span>
+            <span class="sb-title">Lovely Journal</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="home.html" class="sb-link">
+                <span class="sb-icon">🏠</span><span class="sb-label">Home</span>
+            </a>
+            <a href="journal.html" class="sb-link">
+                <span class="sb-icon">📝</span><span class="sb-label">Journal</span>
+            </a>
+            <a href="wishlist.html" class="sb-link">
+                <span class="sb-icon">⭐</span><span class="sb-label">Wishlist</span>
+            </a>
+            <a href="quotes.html" class="sb-link active">
+                <span class="sb-icon">💬</span><span class="sb-label">Quotes</span>
+            </a>
+            <a href="music.html" class="sb-link">
+                <span class="sb-icon">🎵</span><span class="sb-label">Music</span>
+            </a>
+            <div class="sb-divider"></div>
+            <a href="arcade.html" class="sb-link">
+                <span class="sb-icon">🎮</span><span class="sb-label">Arcade</span>
+            </a>
+            <a href="shop.html" class="sb-link">
+                <span class="sb-icon">🛒</span><span class="sb-label">Shop</span>
+            </a>
+        </nav>
+        <div class="sidebar-points">
+            <span class="sb-pts-icon">✨</span>
+            <span class="sb-pts-label"><span class="sb-pts-val" id="sidebar-points">0</span> pts</span>
+        </div>
+        <div class="sidebar-footer">
+            <a href="/download" class="sb-logout" download="lovely-journal.zip">
+                <span class="sb-icon">⬇️</span><span class="sb-label">Download app</span>
+            </a>
+            <a href="#" id="logout-btn" class="sb-logout">
+                <span class="sb-icon">👋</span><span class="sb-label">Sign out</span>
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Quotes</h1>
+                    <p class="page-sub">Words that inspire and uplift · <strong>+5 pts</strong> to save a quote</p>
+                </div>
+            </div>
+
+            <div class="quote-generator">
+                <div class="quote-display-card">
+                    <span class="qd-mark">"</span>
+                    <p class="quote-text-large" id="quote-text">Click generate to get a lovely quote!</p>
+                    <p class="quote-author-large" id="quote-author">— Start Here</p>
+                </div>
+                <div class="quote-actions">
+                    <select id="quote-category" class="category-select">
+                        <option value="all">All Quotes</option>
+                        <option value="motivation">Motivation</option>
+                        <option value="love">Love</option>
+                        <option value="life">Life</option>
+                        <option value="success">Success</option>
+                        <option value="peace">Peace</option>
+                        <option value="creativity">Creativity</option>
+                    </select>
+                    <button class="btn-primary" id="generate-btn">✨ Generate</button>
+                    <button class="btn-secondary" id="save-btn">💾 Save</button>
+                    <button class="btn-secondary" id="copy-btn">📋 Copy</button>
+                </div>
+            </div>
+
+            <div class="favorites-section">
+                <div class="section-header">
+                    <h2 class="section-title">Saved Quotes</h2>
+                    <span id="quotes-count" style="color:var(--n-400);font-size:13px"></span>
+                </div>
+                <div id="favorite-quotes" class="favorite-quotes">
+                    <p class="empty-state">No favorites yet. Save some quotes! 💖</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+</div>
+<script src="points.js"></script>
+<script src="quotes.js"></script>
+</body>
+</html>

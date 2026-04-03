@@ -1,0 +1,219 @@
+/* ================================================================
+   QUOTES PAGE - PREMIUM EDITION
+   ================================================================ */
+
+/* ---- Premium Generator ---- */
+.quote-generator {
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(20px);
+    border-radius: var(--r-2xl);
+    padding: 10px 10px 32px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid rgba(0,0,0,0.05);
+    margin-bottom: 28px;
+    overflow: hidden;
+}
+
+/* ---- Premium Display Card ---- */
+.quote-display-card {
+    background: var(--g-brand);
+    border-radius: var(--r-xl);
+    padding: 80px 64px 68px;
+    margin-bottom: 32px;
+    text-align: center;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+}
+
+.quote-display-card::before {
+    content: '';
+    position: absolute;
+    top: -70px; right: -70px;
+    width: 280px; height: 280px;
+    background: rgba(255,255,255,0.09);
+    border-radius: 50%;
+    animation: orbFloat 10s ease-in-out infinite;
+}
+
+.quote-display-card::after {
+    content: '';
+    position: absolute;
+    bottom: -50px; left: -50px;
+    width: 200px; height: 200px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 50%;
+    animation: orbFloat 12s ease-in-out infinite reverse;
+}
+
+@keyframes orbFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50%       { transform: translateY(-20px) scale(1.05); }
+}
+
+.qd-mark {
+    position: absolute;
+    top: 12px; left: 36px;
+    font-size: 150px;
+    color: rgba(255,255,255,0.12);
+    font-family: Georgia, serif;
+    line-height: 1;
+    pointer-events: none;
+    font-style: normal;
+}
+
+.quote-text-large {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-style: italic;
+    color: white;
+    line-height: 1.7;
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 1;
+    animation: quoteIn 0.5s var(--ease-spring);
+}
+
+.quote-author-large {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    position: relative;
+    z-index: 1;
+    animation: quoteIn 0.5s var(--ease-spring) 0.08s both;
+}
+
+@keyframes quoteIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Premium Quote Actions ---- */
+.quote-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 0 24px;
+}
+
+.category-select {
+    -webkit-appearance: none;
+    appearance: none;
+    padding: 12px 20px;
+    border: 2px solid var(--n-200);
+    border-radius: var(--r-full);
+    font-size: 14.5px;
+    font-family: var(--font);
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--t-normal);
+    background: white;
+    color: var(--n-700);
+    outline: none;
+}
+
+.category-select:focus {
+    border-color: var(--brand-500);
+    box-shadow: 0 0 0 5px rgba(244,63,94,0.12);
+    background: white;
+    transform: translateY(-1px);
+}
+
+/* ---- Premium Favorites ---- */
+.favorites-section {
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(20px);
+    border-radius: var(--r-2xl);
+    padding: 32px 36px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.favorite-quotes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 18px;
+}
+
+.favorite-quote-card {
+    background: linear-gradient(135deg, var(--n-50), var(--n-100));
+    border-radius: var(--r-xl);
+    padding: 26px;
+    border: 1px solid var(--n-200);
+    transition: var(--t-normal);
+    animation: cardIn 0.35s var(--ease-spring) both;
+}
+
+@keyframes cardIn {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.favorite-quote-card:hover {
+    background: linear-gradient(135deg, rgba(244,63,94,0.08), rgba(217,70,239,0.06));
+    border-color: var(--brand-200);
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-md);
+}
+
+.favorite-quote-text {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-style: italic;
+    color: var(--n-800);
+    margin-bottom: 12px;
+    line-height: 1.7;
+}
+
+.favorite-quote-author {
+    font-size: 11.5px;
+    color: var(--n-400);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.favorite-actions {
+    display: flex;
+    gap: 7px;
+    justify-content: flex-end;
+}
+
+.fav-action-btn {
+    background: white;
+    border: 1px solid var(--n-200);
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    font-size: 15px;
+    cursor: pointer;
+    transition: var(--t-normal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fav-action-btn:hover {
+    background: var(--brand-50);
+    border-color: var(--brand-300);
+    transform: scale(1.15);
+}
+
+/* ================================================================
+   RESPONSIVE
+   ================================================================ */
+@media (max-width: 700px) {
+    .quote-display-card { padding: 56px 28px 48px; min-height: 220px; }
+    .quote-text-large { font-size: 20px; }
+    .quote-actions { flex-direction: column; width: calc(100% - 48px); }
+    .quote-actions > * { width: 100%; }
+    .favorite-quotes { grid-template-columns: 1fr; }
+    .favorites-section { padding: 24px; }
+}
